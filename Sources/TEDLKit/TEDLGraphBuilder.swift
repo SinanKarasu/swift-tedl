@@ -11,7 +11,7 @@
 //   earth            : "EARTH"
 
 import Foundation
-import ATEModel
+// ATEModel types (DeviceInstanceSpec etc.) are now part of TEDLKit via InstrumentConcepts.swift
 
 // ---------------------------------------------------------------------------
 // MARK: - Graph builder
