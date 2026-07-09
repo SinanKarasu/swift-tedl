@@ -26,7 +26,7 @@
 // Result: for each (deviceID, connectPort, toPort) we get a resolved SwitchCmd.
 
 import Foundation
-import ATEModel
+// ATEModel types are now part of TEDLKit via InstrumentConcepts.swift
 
 // ---------------------------------------------------------------------------
 // MARK: - Switch spec per model connection
