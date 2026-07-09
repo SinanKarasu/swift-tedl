@@ -10,10 +10,22 @@ final class TEDLKitTests: XCTestCase {
 
     func testSimpleWireParse() {
         let src = """
-        WIRE DVM1-HI, PP-1 {}
-        WIRE DVM1-LO, PP-2 {}
+        WIRE DEVICE DVM1 HI TO INTERFACE_CONNECTOR PP-1 $
+        WIRE DEVICE DVM1 LO TO INTERFACE_CONNECTOR PP-2 $
         """
-        let wires = TEDLWireParser.parse(text: src, fileName: "test")
+        let wires = TEDLWireParser.parse(text: src)
         XCTAssertEqual(wires.count, 2)
+    }
+
+    func testWireEndpointTypes() {
+        let src = "WIRE DEVICE OHM1 SRC-HI TO UUT_CONNECTOR P1-A $"
+        let wires = TEDLWireParser.parse(text: src)
+        XCTAssertEqual(wires.count, 1)
+        if case .devicePort(let dev, let port) = wires[0].from {
+            XCTAssertEqual(dev, "OHM1")
+            XCTAssertEqual(port, "SRC-HI")
+        } else {
+            XCTFail("Expected devicePort endpoint")
+        }
     }
 }
