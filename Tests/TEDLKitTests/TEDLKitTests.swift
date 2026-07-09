@@ -5,7 +5,7 @@ final class TEDLKitTests: XCTestCase {
 
     func testEmptyGraphBuilds() {
         let g = RoutingGraph()
-        XCTAssertTrue(g.nodes.isEmpty)
+        XCTAssertTrue(g.vertices.isEmpty)
     }
 
     func testSimpleWireParse() {
